@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>How do escalator steps disappear?</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1 class="main-title">Disappearing Steps</h1>
+    <h1>How do the steps on an escalator disappear?</h1>
+    <p>Have you ever wondered how escalator steps appear and disappear without ever stopping? This doubt might have crossed your mind every time you stepped onto or used an escalator.</p>
+    <p>Today, we are going to solve this mystery. So, let me explain how it works.</p>
+
+    <section>
+      <h2>1. The endless loop</h2>
+      <p>It works just like a simple bicycle chain, forming a continuous closed loop.</p>
+      <p>On the upper side, the steps simply move forward, carrying people to the next floor. When a step reaches the top, it follows a curved track, turns over and travels underneath the escalator.</p>
+      <p>Then, it travels back underneath the escalator, where people cannot see it. That's where people start wondering what's actually happening inside!</p>
+      <p>A motor is responsible for all this. Since the motor is connected to the mechanism, it keeps moving continuously, making the steps travel around in a loop without ever reaching an end.</p>
+
+      <svg id="board1" width="600" height="340">
+        <path class="loop" d="M 70 270 L 150 270 L 450 150 L 530 150 A 25 25 0 0 1 530 200 L 450 200 L 150 320 L 70 320 A 25 25 0 0 1 70 270" />
+        <g class="steps"></g>
+        <g class="floor">
+          <rect x="500" y="132" width="100" height="90" />
+          <rect x="0" y="252" width="100" height="88" />
+        </g>
+      </svg>
+
+      <input type="range" id="progress" min="0" max="100" value="0" step="any">
+      <button id="play">Play</button>
+      <p class="task">Press the play button to watch and experience how it works!</p>
+    </section>
+
+    <section>
+      <h2>2. Where do the steps go?</h2>
+      <p>When the steps reach the top of the escalator, they don't stop. Instead, they follow a curved track and gradually turn upside down before moving underneath the escalator.</p>
+      <p>Normally, we cannot see what happens underneath because it is hidden behind the floor covering inside the escalator.</p>
+      <p>But removing this floor covering helps us understand how an escalator actually works by revealing the parts that are normally out of sight.</p>
+
+      <svg id="board2" width="600" height="340">
+        <path class="loop" d="M 70 270 L 150 270 L 450 150 L 530 150 A 25 25 0 0 1 530 200 L 450 200 L 150 320 L 70 320 A 25 25 0 0 1 70 270" />
+        <g class="steps"></g>
+        <g class="floor">
+          <rect x="500" y="132" width="100" height="90" />
+          <rect x="0" y="252" width="100" height="88" />
+          <polygon points="100,265 150,265 450,145 500,145 500,340 100,340" />
+        </g>
+      </svg>
+
+      <button id="floorButton">Hide the floor</button>
+      <p class="task">When the floor becomes transparent, we can see the steps travelling along the hidden track. Watch how the steps move around the curve on the right side.</p>
+    </section>
+
+    <section>
+      <h2>3. Why does the step stay flat?</h2>
+      <!-- CHECK: in animation 1 the step stays flat on the slope, so rewrite the first sentence -->
+      <p>In my first animation, the step tilts with the path when it moves up the slope. On a real escalator, we stand on a flat surface so that we can keep our balance and not slip.</p>
+      <p>Think of a book held by two hands. If both hands move along the same sloped line, the book moves up while staying flat. But if one hand follows a sloped line and the other follows a flat line, the book tilts.</p>
+      <p>The two hands represent the front and back wheels of an escalator step. Each step needs two wheels to support it and keep it balanced. The wheels follow two tracks, and near the top and bottom the tracks change direction to help the steps turn.</p>
+
+      <svg id="board3" width="600" height="340">
+        <path id="trackBack" class="track" d="M 40 260 L 340 110 L 500 110" />
+        <path id="trackFront" class="track" d="M 100 260 L 400 110 L 560 110" />
+        <line id="stepBar" />
+        <circle id="wheelBack" class="wheel" r="7" />
+        <circle id="wheelFront" class="wheel" r="7" />
+        <text x="380" y="95" class="label">back wheel track</text>
+        <text x="380" y="165" class="label">front wheel track</text>
+      </svg>
+
+      <input type="range" id="progress3" min="0" max="100" value="0" step="0.1">
+      <label>YOUR LABEL <input type="range" id="bend" min="340" max="460" value="400"></label>
+      <p>Step tilt: <span id="tilt">0</span>°</p>
+      <p class="task">When dragging the slider, watch how the step moves and whether it stays flat or tilts.</p>
+    </section>
+
+    <section>
+      <h2>4. What pulls the steps?</h2>
+      <p>The motor turns the gear, which moves the chain. The steps are attached to the chain, so they move along with it. At the top and bottom, the steps follow curved tracks to change direction and travel underneath the floor. When the motor is off, the gear, chain and steps all stop moving.</p>
+
+      <svg id="board4" width="600" height="340">
+        <path class="loop part" data-part="chain" d="M 70 270 L 150 270 L 450 150 L 530 150 A 25 25 0 0 1 530 200 L 450 200 L 150 320 L 70 320 A 25 25 0 0 1 70 270" />
+        <g class="steps part" data-part="steps"></g>
+        <line class="belt" x1="530" y1="175" x2="530" y2="265" />
+        <rect class="part motor" data-part="motor" x="500" y="265" width="60" height="40" />
+        <text x="510" y="290" class="label motorLabel">motor</text>
+        <g id="gearTop" class="part gear" data-part="gear"><circle r="23" /><line x1="-23" x2="23" /></g>
+        <g id="gearBottom" class="part gear" data-part="gear"><circle r="23" /><line x1="-23" x2="23" /></g>
+      </svg>
+
+      <button id="motorButton">Turn the motor off</button>
+      <div id="info">
+        <h3 id="infoTitle">Click a part</h3>
+        <p id="infoText">Click the motor, gear, chain or steps to learn what each one does.</p>
+      </div>
+      <p class="task"><!-- WRITE: what to click, and what to notice when the motor stops --></p>
+    </section>
+
+    <section>
+      <h2>5. Coin test</h2>
+      <p>The lines on the steps are grooves, and the comb's teeth fit into them to reduce the risk of shoes or other objects getting caught.</p>
+
+      <svg id="board5" width="600" height="340">
+        <g id="treads"></g>
+        <rect class="gap" x="440" y="60" width="30" height="220" />
+        <rect class="plate" x="470" y="60" width="130" height="220" />
+        <circle id="coin" r="12" cx="20" cy="171" visibility="hidden" />
+        <g id="comb"><rect x="440" y="60" width="160" height="220" /></g>
+      </svg>
+
+      <button id="combButton">Remove the comb</button>
+      <button id="coinButton">Drop a coin</button>
+      <p id="coinResult"></p>
+      <p class="task">First, try the test with the comb on, then switch it off and compare the results.</p>
+    </section>
+
+    <footer>
+      <h2>Credits</h2>
+      <p>Created for the 2026 Explorables Challenge by Hack Club.</p>
+      <p>orangexer</p>
+      <p>This project explores how escalators work through animations and interactive demonstrations, explaining their hidden mechanisms, movement and safety features.</p>
+      <p>I would like to thank Claude for helping me understand the mechanical working of escalators and the concepts behind their design.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+.main-title {
+  font-size: 3.5rem; font-weight: 800; text-align: center; margin: 2rem 0 1rem; letter-spacing: -2px;
+}
+svg { display: block; background: #f5f5f5; border: 1px solid #999; }
+input[type="range"] { width: 600px; margin-top: 1rem; }
+#bend { width: 300px; }
+section { margin: 2.5rem 0; padding-bottom: 2rem; border-bottom: 2px dashed #bbb; }
+.task { font-style: italic; color: #c8742c; }
+
+.loop { fill: none; stroke: black; stroke-width: 3; }
+.step { fill: #f6c945; stroke: #c8742c; stroke-width: 2; stroke-linejoin: round; }
+.floor rect, .floor polygon { fill: #ddd; stroke: #999; stroke-width: 2; }
+.xray .floor { opacity: 0.15; }
+
+.track { fill: none; stroke-width: 4; }
+#trackBack { stroke: #c8742c; }
+#trackFront { stroke: #3a7bd5; }
+#stepBar { stroke: #f6c945; stroke-width: 14; stroke-linecap: round; }
+.wheel { fill: #333; }
+.label { font-size: 14px; fill: #555; pointer-events: none; }
+.motorLabel { fill: white; }
+
+.part { cursor: pointer; }
+.part:hover { opacity: 0.7; }
+#board4 .loop { stroke: #999; stroke-width: 8; stroke-dasharray: 6 3; }
+.motor { fill: #3a7bd5; stroke: #234; stroke-width: 2; }
+.belt { stroke: #333; stroke-width: 4; stroke-dasharray: 8 4; }
+.gear circle { fill: #666; stroke: #333; stroke-width: 5; stroke-dasharray: 5 4; }
+.gear line { stroke: white; stroke-width: 2; }
+#info { margin-top: 1rem; padding: 0.5rem 1rem; border-left: 4px solid #c8742c; background: #fff8ec; }
+
+.tread { fill: #bbb; stroke: #333; stroke-width: 4; }
+.ridge { fill: #777; }
+.gap { fill: #222; }
+.plate { fill: #ddd; stroke: #999; stroke-width: 2; }
+#comb { fill: #f6c945; }
+#coin { fill: #3a7bd5; stroke: #234; stroke-width: 2; }
+
+footer { font-size: 14px; color: #555; text-align: center; }
