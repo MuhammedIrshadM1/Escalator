@@ -13,6 +13,7 @@ function makeEscalator(svg) {
     group.insertAdjacentHTML("beforeend", '<polygon class="step" points="-24,-16 23,-16 -24,3" />');
   }
   const steps = group.querySelectorAll(".step");
+  steps[0].classList.add("red");
 
   // travel = how many pixels the chain has moved
   function move(travel) {
@@ -97,6 +98,7 @@ function moveStep3() {
 
   const tilt = Math.atan2(front.y - back.y, front.x - back.x) * 180 / Math.PI;
   get("tilt").textContent = Math.abs(Math.round(tilt));
+  get("goal").textContent = Math.abs(tilt) >= 15 ? "Success! You tilted the step at least 15°." : "";
 }
 
 slider3.addEventListener("input", moveStep3);
@@ -120,7 +122,7 @@ motorButton.addEventListener("click", () => {
 
 const info = {
   motor: { title: "Motor", text: "The motor turns the gear, which moves the chain." },
-  gear:  { title: "Gear",  text: "The motor turns the gear, which moves the chain." },
+  gear:  { title: "Gear",  text: "The gear's teeth grip the chain and pull it around when the gear turns." },
   chain: { title: "Chain", text: "The steps are attached to the chain, so they move along with it." },
   steps: { title: "Steps", text: "At the top and bottom, the steps follow curved tracks to change direction and travel underneath the floor." }
 };
@@ -206,6 +208,25 @@ function drawComb() {
   }
 }
 
+// ---------- section 6: handrail game ----------
+let stepDistance = 0;
+let handDistance = 0;
+
+function drawRail() {
+  stepDistance += 1;
+  handDistance += Number(get("railSpeed").value);
+  if (stepDistance > 400) {
+    stepDistance = 0;
+    handDistance = 0;
+  }
+  // Keep the hand on the drawn rail.
+  handDistance = Math.min(handDistance, 400);
+  get("railStep").setAttribute("transform",
+    `translate(${100 + stepDistance} ${280 - 0.4 * stepDistance})`);
+  get("hand").setAttribute("cx", 100 + handDistance);
+  get("hand").setAttribute("cy", 210 - 0.4 * handDistance);
+}
+
 // ---------- one animation loop for everything ----------
 function animate() {
   if (playing) {
@@ -217,6 +238,17 @@ function animate() {
   if (motorOn) travel4 += speed;
   drawParts();
   drawComb();
+  drawRail();
   requestAnimationFrame(animate);
 }
 animate();
+
+// ---------- section 7: quiz ----------
+document.querySelectorAll(".question").forEach((question) => {
+  question.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      question.querySelector(".result").textContent =
+        button.dataset.correct === "yes" ? "Correct!" : "Try again!";
+    });
+  });
+});

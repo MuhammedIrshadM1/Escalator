@@ -38,3 +38,28 @@ section { margin: 2.5rem 0; padding-bottom: 2rem; border-bottom: 2px dashed #bbb
 #coin { fill: #3a7bd5; stroke: #234; stroke-width: 2; }
 
 footer { font-size: 14px; color: #555; text-align: center; }
+
+/* Responsive layout */
+body { background: #fffaf0; color: #333; line-height: 1.6; }
+section { background: white; padding: 1.5rem; border: 0;
+  border-radius: 16px; box-shadow: 0 2px 12px #0001; }
+svg { max-width: 100%; height: auto; border-radius: 10px; box-sizing: border-box; }
+input[type="range"] { max-width: 100%; }
+button { background: #f6c945; border: 0; border-radius: 8px;
+  padding: 8px 16px; margin: 8px 8px 0 0; cursor: pointer; }
+button:hover { background: #e8b52e; }
+
+/* Contents */
+html { scroll-behavior: smooth; }
+nav { background: white; padding: 1rem 1.5rem; border-radius: 16px;
+  box-shadow: 0 2px 12px #0001; }
+nav a { display: block; color: #c8742c; text-decoration: none; padding: 4px 0; }
+nav a:hover { text-decoration: underline; }
+
+/* Red step */
+.step.red { fill: #d9443f; }
+
+/* Handrail game */
+.ramp { stroke: #999; stroke-width: 4; }
+.rail { stroke: #333; stroke-width: 10; stroke-linecap: round; }
+#hand { fill: #3a7bd5; }
