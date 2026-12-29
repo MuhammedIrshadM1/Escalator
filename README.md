@@ -32,6 +32,12 @@ Click the parts to learn what they do, and switch the motor on or off to see the
 ### 5. Coin test
 Try the coin demonstration to understand the purpose of the comb plate at the landing. Compare what happens with the comb in place and when it is removed.
 
+### 6. Match the handrail speed
+Adjust the handrail speed until the blue hand stays above the red step for a whole ride.
+
+### 7. Test your knowledge
+Answer three questions about the loop, chain and comb and get immediate feedback.
+
 ## Built with
 
 - HTML
@@ -73,7 +79,6 @@ Escalators are something most of us use without thinking much about how they wor
 
 The main idea is to show what happens beyond what we can see — especially how the steps turn around and travel back underneath the escalator.
 
-Created for the **2026 Explorables Challenge by Hack Club**.
 
 ---
 
